@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis estadístico de tareas y herramientas digitales</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero" id="inicio">
+    <nav class="topbar" aria-label="Navegación principal">
+      <div class="topbar-inner">
+        <a class="brand" href="#inicio" aria-label="Hospital de Clínicas Estadística">
+          <span>Hospital de Clínicas · Estadística</span>
+        </a>
+        <div class="nav-links site-nav">
+          <a href="#metodologia">Metodología</a>
+          <a href="#muestra">Resultados</a>
+          <a href="#medidas">Estadísticas</a>
+          <a href="#conclusion">Conclusión</a>
+        </div>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow hero-eyebrow">INFORME DESCRIPTIVO — ÁREA TECNOLÓGICA</p>
+      <h1>Análisis estadístico en una división tecnológica</h1>
+      <p class="hero-objective">
+        Estudio descriptivo sobre tareas, canales de atención, herramientas digitales y dificultades operativas.
+      </p>
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <span id="heroTotal">0</span>
+          <small>respuestas</small>
+        </div>
+        <div class="hero-metric">
+          <span>5</span>
+          <small>sectores</small>
+        </div>
+        <div class="hero-metric">
+          <span>10</span>
+          <small>variables</small>
+        </div>
+        <div class="hero-metric">
+          <span>6</span>
+          <small>gráficos principales</small>
+        </div>
+      </div>
+      <a 
+        class="hero-download"
+        href="./TP_Estadistica_Division_Tecnologica.xlsx"
+        download
+      >
+        Descargar base en Excel
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="metodologia">
+      <div class="section-heading">
+        <p class="eyebrow">02</p>
+        <h2>Metodología</h2>
+        <p class="section-description">Criterios usados para interpretar el alcance del relevamiento y el tipo de análisis aplicado.</p>
+      </div>
+      <div class="method-grid">
+        <article class="card">
+          <span>Instrumento</span>
+          <strong>Encuesta estructurada</strong>
+        </article>
+        <article class="card">
+          <span>Muestra</span>
+          <strong>37 respuestas</strong>
+        </article>
+        <article class="card">
+          <span>Tipo de análisis</span>
+          <strong>Estadística descriptiva</strong>
+        </article>
+        <article class="card">
+          <span>Tipo de muestreo</span>
+          <strong>No probabilístico / intencional</strong>
+        </article>
+      </div>
+      <p class="insight-box method-scope">
+        El relevamiento describe la muestra analizada y no busca generalizar a toda la institución. Se aplica estadística descriptiva para interpretar frecuencias, medidas de tendencia central y medidas de dispersión.
+      </p>
+    </section>
+
+    <section class="section" id="variables">
+      <div class="section-heading">
+        <p class="eyebrow">03</p>
+        <h2>Encuesta y variables</h2>
+        <p class="section-description">Detalle de los campos utilizados en el análisis, su pregunta asociada y su clasificación estadística.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Campo</th>
+              <th>Pregunta</th>
+              <th>Tipo de variable</th>
+            </tr>
+          </thead>
+          <tbody id="questionsTable"></tbody>
+        </table>
+      </div>
+      <p class="insight-box">
+        La encuesta combina variables cualitativas para describir sectores, canales y dificultades, con variables
+        cuantitativas para analizar carga de trabajo, uso digital, antigüedad y satisfacción.
+      </p>
+    </section>
+
+    <section class="section" id="muestra">
+      <div class="section-heading">
+        <p class="eyebrow">04</p>
+        <h2>Caracterización de la muestra</h2>
+        <p class="section-description">Resumen de la composición de las 37 respuestas según sector, rango de edad e indicadores generales.</p>
+      </div>
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <span>Total de respuestas</span>
+          <strong id="kpiTotal">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span>Sector con mayor participación</span>
+          <strong id="kpiSector">-</strong>
+        </article>
+        <article class="kpi-card">
+          <span>Promedio de consultas/tareas por día</span>
+          <strong id="kpiConsultas">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span>Promedio de horas usando herramientas digitales</span>
+          <strong id="kpiHoras">0</strong>
+        </article>
+        <article class="kpi-card">
+          <span>Promedio de satisfacción</span>
+          <strong id="kpiSatisfaccion">0</strong>
+        </article>
+      </div>
+      <div class="content-grid">
+        <article class="chart-card">
+          <h3>Distribución por sector</h3>
+          <canvas id="sectorChart"></canvas>
+        </article>
+        <article class="chart-card">
+          <h3>Distribución por rango de edad</h3>
+          <canvas id="edadChart"></canvas>
+        </article>
+        <article class="table-card">
+          <h3>Frecuencia por sector</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Categoría</th><th>Frecuencia</th><th>%</th></tr></thead>
+              <tbody id="freqSector"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="table-card">
+          <h3>Frecuencia por rango de edad</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Categoría</th><th>Frecuencia</th><th>%</th></tr></thead>
+              <tbody id="freqEdad"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+      <p class="insight-box" id="dashboardInsight"></p>
+      <p class="insight-box" id="sampleInsight"></p>
+    </section>
+
+    <section class="section" id="canales">
+      <div class="section-heading">
+        <p class="eyebrow">05</p>
+        <h2>Canales de atención</h2>
+        <p class="section-description">Distribución de los medios por los cuales ingresan o se gestionan las consultas relevadas.</p>
+      </div>
+      <div class="content-grid">
+        <article class="chart-card">
+          <h3>Canal de atención más utilizado</h3>
+          <canvas id="canalChart"></canvas>
+        </article>
+        <article class="table-card">
+          <h3>Frecuencia por canal</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Categoría</th><th>Frecuencia</th><th>%</th></tr></thead>
+              <tbody id="freqCanal"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+      <p class="insight-box" id="canalInsight"></p>
+    </section>
+
+    <section class="section scatter-section" id="carga">
+      <div class="section-heading">
+        <p class="eyebrow">06</p>
+        <h2>Carga operativa y uso de herramientas digitales</h2>
+        <p class="section-description">Análisis de la cantidad de tareas atendidas por día y su relación visual con las horas de uso digital.</p>
+      </div>
+      <div class="content-grid">
+        <article class="chart-card">
+          <h3>Consultas/tareas atendidas por día</h3>
+          <canvas id="consultasChart"></canvas>
+        </article>
+        <article class="chart-card scatter-card wide-chart">
+          <h3>Horas digitales vs consultas/tareas</h3>
+          <canvas id="scatterChart"></canvas>
+        </article>
+      </div>
+      <p class="insight-box" id="cargaInsight"></p>
+      <p class="insight-box">
+        El diagrama de dispersión relaciona las horas de uso de herramientas digitales con la cantidad de consultas
+        o tareas atendidas por día. La distribución de puntos permite observar si existe una tendencia visual entre
+        mayor uso digital y mayor carga operativa. Esta relación se interpreta de forma descriptiva, sin afirmar causalidad directa.
+      </p>
+    </section>
+
+    <section class="section" id="problemas">
+      <div class="section-heading">
+        <p class="eyebrow">07</p>
+        <h2>Problemas recurrentes y dificultades operativas</h2>
+        <p class="section-description">Frecuencia con la que aparecen problemas y principales obstáculos registrados en el trabajo cotidiano.</p>
+      </div>
+      <div class="content-grid">
+        <article class="chart-card">
+          <h3>Frecuencia de problemas recurrentes</h3>
+          <canvas id="problemasChart"></canvas>
+        </article>
+        <article class="chart-card">
+          <h3>Principal dificultad operativa</h3>
+          <canvas id="dificultadChart"></canvas>
+        </article>
+        <article class="table-card">
+          <h3>Frecuencia de problemas</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Categoría</th><th>Frecuencia</th><th>%</th></tr></thead>
+              <tbody id="freqProblemas"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="table-card">
+          <h3>Frecuencia de dificultades</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Categoría</th><th>Frecuencia</th><th>%</th></tr></thead>
+              <tbody id="freqDificultad"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+      <p class="insight-box" id="problemasInsight"></p>
+    </section>
+
+    <section class="section" id="satisfaccion">
+      <div class="section-heading">
+        <p class="eyebrow">08</p>
+        <h2>Nivel de satisfacción</h2>
+        <p class="section-description">Lectura de la percepción general sobre las herramientas digitales utilizadas en la jornada laboral.</p>
+      </div>
+      <div class="content-grid single-chart">
+        <article class="chart-card">
+          <h3>Nivel de satisfacción con herramientas digitales</h3>
+          <canvas id="satisfaccionChart"></canvas>
+        </article>
+        <article class="note-card">
+          <h3>Lectura de la variable</h3>
+          <p>
+            Satisfacción es una variable ordinal. El promedio se usa como referencia general,
+            pero también conviene observar la moda y la mediana para interpretar la tendencia principal.
+          </p>
+        </article>
+      </div>
+      <p class="insight-box" id="satisfaccionInsight"></p>
+    </section>
+
+    <section class="section" id="medidas">
+      <div class="section-heading">
+        <p class="eyebrow">09</p>
+        <h2>Medidas estadísticas descriptivas</h2>
+        <p class="section-description">Síntesis numérica de las variables cuantitativas mediante medidas de tendencia central y dispersión.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Media</th>
+              <th>Mediana</th>
+              <th>Moda</th>
+              <th>Mínimo</th>
+              <th>Máximo</th>
+              <th>Rango</th>
+              <th>Varianza</th>
+              <th>Desvío estándar</th>
+              <th>Coeficiente de variación</th>
+            </tr>
+          </thead>
+          <tbody id="statsTable"></tbody>
+        </table>
+      </div>
+      <p class="insight-box" id="statsInsight"></p>
+    </section>
+
+    <section class="section bibliography-section" id="bibliografia">
+      <div class="section-heading">
+        <p class="eyebrow">10</p>
+        <h2>Bibliografía</h2>
+        <p class="section-description">Referencia de datos y enfoque metodológico utilizado para el informe.</p>
+      </div>
+      <p class="source-text">
+        Los datos utilizados fueron relevados en el área tecnológica del Hospital de Clínicas con fines académicos
+        para el presente análisis estadístico descriptivo.
+      </p>
+      <p class="source-text">
+        Se aplicaron herramientas de estadística descriptiva para el análisis de frecuencias, medidas de tendencia central
+        y medidas de dispersión.
+      </p>
+    </section>
+
+    <section class="section final-section" id="conclusion">
+      <div class="final-conclusion">
+        <div class="section-heading">
+          <p class="eyebrow">11</p>
+          <h2>Conclusión final</h2>
+          <p class="section-description">Cierre general del análisis descriptivo realizado sobre la muestra relevada.</p>
+        </div>
+        <p id="finalConclusion"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Cierre visual">
+    <img src="img/logo.png" alt="Hospital de Clínicas">
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
