@@ -76,20 +76,130 @@
     setText("kpiSatisfaccion", formatNumber(mean(values("satisfaccion"))) + " / 5");
   }
 
+  const _charts = {};
+
   function renderCharts() {
     if (typeof Chart === "undefined") {
       setText("dashboardInsight", "Los gráficos requieren conexión al CDN de Chart.js. Las tablas y cálculos permanecen disponibles.");
       return;
     }
 
-    makeDoughnut("sectorChart", frequency("sector"));
-    makeBar("edadChart", frequency("rangoEdad"), "Cantidad de respuestas", palette[1]);
-    makeBar("canalChart", frequency("canalAtencion"), "Cantidad de respuestas", palette[0]);
-    makeBar("consultasChart", groupedConsultas(), "Cantidad de respuestas", palette[2]);
+    renderSectorChart();
+    renderChannelsChart();
+    renderOperationalLoadChart();
+    renderDifficultiesChart();
+    renderSatisfactionChart();
     makeScatter("scatterChart");
-    makeBar("problemasChart", frequency("problemasRecurrentes"), "Cantidad de respuestas", palette[3]);
-    makeHorizontalBar("dificultadChart", frequency("dificultadOperativa"), "Cantidad de respuestas", palette[4]);
-    makeBar("satisfaccionChart", frequency("satisfaccion"), "Cantidad de respuestas", palette[5]);
+    renderBoxplotSummary();
+    renderCentralTendencyCards();
+  }
+
+  function safeChart(id, config) {
+    if (_charts[id]) {
+      _charts[id].destroy();
+    }
+    const canvas = byId(id);
+    if (!canvas) return;
+    _charts[id] = new Chart(canvas, config);
+  }
+
+  function renderSectorChart() {
+    safeChart("sectorChart", {
+      type: "bar",
+      data: {
+        labels: chartLabels(frequency("sector")),
+        datasets: [{ label: "Cantidad de respuestas", data: chartCounts(frequency("sector")), backgroundColor: palette.slice(0, 5), borderRadius: 6 }]
+      },
+      options: barOptions()
+    });
+  }
+
+  function renderChannelsChart() {
+    safeChart("canalChart", {
+      type: "doughnut",
+      data: {
+        labels: chartLabels(frequency("canalAtencion")),
+        datasets: [{ data: chartCounts(frequency("canalAtencion")), backgroundColor: palette, borderWidth: 2, borderColor: "#ffffff" }]
+      },
+      options: doughnutOptions()
+    });
+  }
+
+  function renderOperationalLoadChart() {
+    const data = groupedConsultas();
+    safeChart("consultasChart", {
+      type: "line",
+      data: {
+        labels: chartLabels(data),
+        datasets: [{
+          label: "Cantidad de respuestas",
+          data: chartCounts(data),
+          borderColor: palette[2],
+          backgroundColor: palette[2] + "22",
+          fill: true,
+          tension: 0.3,
+          pointBackgroundColor: palette[2],
+          pointBorderColor: "#ffffff",
+          pointBorderWidth: 2,
+          pointRadius: 6,
+          pointHoverRadius: 9
+        }]
+      },
+      options: Object.assign({}, barOptions(), {
+        elements: { line: { borderWidth: 3 } },
+        scales: {
+          y: { beginAtZero: true, ticks: { precision: 0 } },
+          x: { title: { display: true, text: "Rango de consultas/tareas por día" } }
+        }
+      })
+    });
+  }
+
+  function renderDifficultiesChart() {
+    const opts = barOptions();
+    opts.indexAxis = "y";
+    opts.scales = {
+      x: { beginAtZero: true, ticks: { precision: 0 } }
+    };
+    safeChart("dificultadChart", {
+      type: "bar",
+      data: {
+        labels: chartLabels(frequency("dificultadOperativa")),
+        datasets: [{ label: "Cantidad de respuestas", data: chartCounts(frequency("dificultadOperativa")), backgroundColor: palette[4], borderRadius: 6 }]
+      },
+      options: opts
+    });
+  }
+
+  function renderSatisfactionChart() {
+    const freq = frequency("satisfaccion");
+    const satisfechos = freq.filter(function (d) { return Number(d.label) >= 4; }).reduce(function (s, d) { return s + d.count; }, 0);
+    const noSatisfechos = freq.filter(function (d) { return Number(d.label) < 4; }).reduce(function (s, d) { return s + d.count; }, 0);
+    safeChart("satisfaccionChart", {
+      type: "doughnut",
+      data: {
+        labels: ["Satisfecho (4-5)", "No satisfecho (1-3)"],
+        datasets: [{
+          data: [satisfechos, noSatisfechos],
+          backgroundColor: [palette[1], palette[5]],
+          borderWidth: 2,
+          borderColor: "#ffffff"
+        }]
+      },
+      options: Object.assign({}, doughnutOptions(), {
+        cutout: "60%",
+        plugins: {
+          legend: { position: "bottom" },
+          tooltip: {
+            callbacks: {
+              label: function (context) {
+                return context.label + ": " + context.raw + " (" + getPercent(context.raw) + ")";
+              }
+            }
+          }
+        }
+      })
+    });
   }
 
   function renderFrequencyTables() {
@@ -323,60 +433,6 @@
     return data.length ? ((count / data.length) * 100).toFixed(1) + "%" : "0%";
   }
 
-  function makeDoughnut(id, rows) {
-    const element = byId(id);
-    if (!element) {
-      return;
-    }
-
-    new Chart(element, {
-      type: "doughnut",
-      data: {
-        labels: chartLabels(rows),
-        datasets: [{ data: chartCounts(rows), backgroundColor: palette, borderWidth: 2, borderColor: "#ffffff" }]
-      },
-      options: doughnutOptions()
-    });
-  }
-
-  function makeBar(id, rows, label, color) {
-    const element = byId(id);
-    if (!element) {
-      return;
-    }
-
-    new Chart(element, {
-      type: "bar",
-      data: {
-        labels: chartLabels(rows),
-        datasets: [{ label: label, data: chartCounts(rows), backgroundColor: color, borderRadius: 6 }]
-      },
-      options: barOptions()
-    });
-  }
-
-  function makeHorizontalBar(id, rows, label, color) {
-    const element = byId(id);
-    if (!element) {
-      return;
-    }
-
-    const options = barOptions();
-    options.indexAxis = "y";
-    options.scales = {
-      x: { beginAtZero: true, ticks: { precision: 0 } }
-    };
-
-    new Chart(element, {
-      type: "bar",
-      data: {
-        labels: chartLabels(rows),
-        datasets: [{ label: label, data: chartCounts(rows), backgroundColor: color, borderRadius: 6 }]
-      },
-      options: options
-    });
-  }
-
   function makeScatter(id) {
     const element = byId(id);
     if (!element) {
@@ -483,5 +539,73 @@
       minimumFractionDigits: 0,
       maximumFractionDigits: 2
     });
+  }
+
+  function quartiles(list) {
+    if (!list.length) {
+      return { min: 0, q1: 0, median: 0, q3: 0, max: 0, iqr: 0 };
+    }
+    const sorted = list.slice().sort(function (a, b) { return a - b; });
+    var mid = Math.floor(sorted.length / 2);
+    var lowerHalf, upperHalf;
+    if (sorted.length % 2 === 0) {
+      lowerHalf = sorted.slice(0, mid);
+      upperHalf = sorted.slice(mid);
+    } else {
+      lowerHalf = sorted.slice(0, mid);
+      upperHalf = sorted.slice(mid + 1);
+    }
+    var q1 = median(lowerHalf);
+    var q3 = median(upperHalf);
+    return {
+      min: sorted[0],
+      q1: q1,
+      median: median(sorted),
+      q3: q3,
+      max: sorted[sorted.length - 1],
+      iqr: q3 - q1
+    };
+  }
+
+  function renderBoxplotSummary() {
+    var vals = values("satisfaccion");
+    if (!vals.length) return;
+    var q = quartiles(vals);
+    var range = q.max - q.min || 1;
+
+    var leftPct = ((q.q1 - q.min) / range) * 100;
+    var boxWidthPct = ((q.q3 - q.q1) / range) * 100;
+    var medianPct = ((q.median - q.min) / range) * 100;
+
+    setText("boxplotMin", formatNumber(q.min));
+    setText("boxplotQ1", "Q1: " + formatNumber(q.q1));
+    setText("boxplotMedianLabel", "Med: " + formatNumber(q.median));
+    setText("boxplotQ3", "Q3: " + formatNumber(q.q3));
+    setText("boxplotMax", formatNumber(q.max));
+
+    var boxEl = byId("boxplotBox");
+    if (boxEl) {
+      boxEl.style.left = leftPct + "%";
+      boxEl.style.width = boxWidthPct + "%";
+    }
+
+    var medianEl = byId("boxplotMedian");
+    if (medianEl) {
+      medianEl.style.left = medianPct + "%";
+    }
+
+    var whiskerStart = byId("whiskerStart");
+    var whiskerEnd = byId("whiskerEnd");
+    if (whiskerStart) whiskerStart.style.left = "0%";
+    if (whiskerEnd) whiskerEnd.style.left = "100%";
+  }
+
+  function renderCentralTendencyCards() {
+    var vals = values("satisfaccion");
+    if (!vals.length) return;
+    var stats = describe(vals);
+    setText("tendencyMean", formatNumber(stats.media));
+    setText("tendencyMedian", formatNumber(stats.mediana));
+    setText("tendencyMode", stats.moda.map(formatNumber).join(", "));
   }
 })();

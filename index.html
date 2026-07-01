@@ -25,25 +25,14 @@
       <p class="eyebrow hero-eyebrow">INFORME DESCRIPTIVO — ÁREA TECNOLÓGICA</p>
       <h1>Análisis estadístico en una división tecnológica</h1>
       <p class="hero-objective">
-        Estudio descriptivo sobre tareas, canales de atención, herramientas digitales y dificultades operativas.
+        Análisis descriptivo de la muestra tecnológica, con foco en la carga de trabajo,
+        los canales de atención y las dificultades operativas observadas en el Hospital de Clínicas.
       </p>
       <div class="hero-metrics">
-        <div class="hero-metric">
-          <span id="heroTotal">0</span>
-          <small>respuestas</small>
-        </div>
-        <div class="hero-metric">
-          <span>5</span>
-          <small>sectores</small>
-        </div>
-        <div class="hero-metric">
-          <span>10</span>
-          <small>variables</small>
-        </div>
-        <div class="hero-metric">
-          <span>6</span>
-          <small>gráficos principales</small>
-        </div>
+          <div class="hero-metric">
+            <span id="heroTotal">0</span>
+            <small>respuestas</small>
+          </div>
       </div>
       <a 
         class="hero-download"
@@ -139,24 +128,11 @@
       </div>
       <div class="content-grid">
         <article class="chart-card">
-          <h3>Distribución por sector</h3>
+          <h3>Participación por sector</h3>
           <canvas id="sectorChart"></canvas>
         </article>
-        <article class="chart-card">
-          <h3>Distribución por rango de edad</h3>
-          <canvas id="edadChart"></canvas>
-        </article>
         <article class="table-card">
-          <h3>Frecuencia por sector</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Categoría</th><th>Frecuencia</th><th>%</th></tr></thead>
-              <tbody id="freqSector"></tbody>
-            </table>
-          </div>
-        </article>
-        <article class="table-card">
-          <h3>Frecuencia por rango de edad</h3>
+          <h3>Perfil por rango de edad</h3>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Categoría</th><th>Frecuencia</th><th>%</th></tr></thead>
@@ -167,6 +143,9 @@
       </div>
       <p class="insight-box" id="dashboardInsight"></p>
       <p class="insight-box" id="sampleInsight"></p>
+      <p class="insight-box chart-explanation">
+      El gráfico ilustra la participación de cada sector en la muestra y permite identificar cuál concentra la mayor cantidad de respuestas. Se utiliza un gráfico de barras porque la altura de cada columna facilita la comparación directa de frecuencias entre categorías.
+      </p>
     </section>
 
     <section class="section" id="canales">
@@ -174,14 +153,18 @@
         <p class="eyebrow">05</p>
         <h2>Canales de atención</h2>
         <p class="section-description">Distribución de los medios por los cuales ingresan o se gestionan las consultas relevadas.</p>
+          <p class="section-description">
+            Este análisis muestra qué canales concentran la atención y permite interpretar
+            si la gestión se apoya en medios presenciales, digitales o mixtos.
+          </p>
       </div>
       <div class="content-grid">
         <article class="chart-card">
-          <h3>Canal de atención más utilizado</h3>
+          <h3>Participación por canal</h3>
           <canvas id="canalChart"></canvas>
         </article>
         <article class="table-card">
-          <h3>Frecuencia por canal</h3>
+          <h3>Distribución por canal</h3>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Categoría</th><th>Frecuencia</th><th>%</th></tr></thead>
@@ -191,6 +174,9 @@
         </article>
       </div>
       <p class="insight-box" id="canalInsight"></p>
+      <p class="insight-box chart-explanation">
+        El gráfico muestra la participación relativa de cada canal de atención dentro de la muestra, permitiendo observar qué medio concentra el mayor volumen de consultas y si existe predominancia de uno sobre los demás. Se eligió un gráfico de anillo para facilitar la lectura de proporciones y la comparación entre canales.
+      </p>
     </section>
 
     <section class="section scatter-section" id="carga">
@@ -198,22 +184,27 @@
         <p class="eyebrow">06</p>
         <h2>Carga operativa y uso de herramientas digitales</h2>
         <p class="section-description">Análisis de la cantidad de tareas atendidas por día y su relación visual con las horas de uso digital.</p>
+          <p class="section-description">
+            Se estudia la intensidad de la carga diaria y su posible asociación con el tiempo de uso digital,
+            para explorar si un mayor uso de herramientas se vincula a mayor cantidad de consultas.
+          </p>
       </div>
       <div class="content-grid">
         <article class="chart-card">
-          <h3>Consultas/tareas atendidas por día</h3>
+          <h3>Carga operativa diaria</h3>
           <canvas id="consultasChart"></canvas>
         </article>
         <article class="chart-card scatter-card wide-chart">
-          <h3>Horas digitales vs consultas/tareas</h3>
+          <h3>Relación entre horas digitales y consultas</h3>
           <canvas id="scatterChart"></canvas>
         </article>
       </div>
       <p class="insight-box" id="cargaInsight"></p>
-      <p class="insight-box">
-        El diagrama de dispersión relaciona las horas de uso de herramientas digitales con la cantidad de consultas
-        o tareas atendidas por día. La distribución de puntos permite observar si existe una tendencia visual entre
-        mayor uso digital y mayor carga operativa. Esta relación se interpreta de forma descriptiva, sin afirmar causalidad directa.
+      <p class="insight-box chart-explanation">
+        El gráfico de líneas muestra cómo se distribuye la carga operativa entre los diferentes niveles de consultas por día, ayudando a identificar si la muestra está concentrada en cargas bajas, medias o altas. La forma de la curva ofrece una lectura clara de la frecuencia relativa de cada categoría de carga.
+      </p>
+      <p class="insight-box chart-explanation">
+        El diagrama de dispersión relaciona las horas de uso digital con la cantidad de consultas por día, permitiendo evaluar si existe alguna asociación entre mayor tiempo de uso y mayor carga operativa. Cada punto representa una respuesta individual, y la distribución de la nube de datos ayuda a interpretar tendencias sin pretender establecer causalidad.
       </p>
     </section>
 
@@ -222,14 +213,13 @@
         <p class="eyebrow">07</p>
         <h2>Problemas recurrentes y dificultades operativas</h2>
         <p class="section-description">Frecuencia con la que aparecen problemas y principales obstáculos registrados en el trabajo cotidiano.</p>
+          <p class="section-description">
+            Se identifican las dificultades más frecuentes y se analiza qué obstáculos impactan el desempeño diario dentro del área tecnológica.
+          </p>
       </div>
       <div class="content-grid">
         <article class="chart-card">
-          <h3>Frecuencia de problemas recurrentes</h3>
-          <canvas id="problemasChart"></canvas>
-        </article>
-        <article class="chart-card">
-          <h3>Principal dificultad operativa</h3>
+          <h3>Dificultades operativas principales</h3>
           <canvas id="dificultadChart"></canvas>
         </article>
         <article class="table-card">
@@ -241,17 +231,11 @@
             </table>
           </div>
         </article>
-        <article class="table-card">
-          <h3>Frecuencia de dificultades</h3>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Categoría</th><th>Frecuencia</th><th>%</th></tr></thead>
-              <tbody id="freqDificultad"></tbody>
-            </table>
-          </div>
-        </article>
       </div>
       <p class="insight-box" id="problemasInsight"></p>
+      <p class="insight-box chart-explanation">
+        El gráfico describe cuáles son las dificultades operativas más recurrentes en la muestra, permitiendo comparar su frecuencia y jerarquizar los obstáculos que afectan el trabajo. Las barras horizontales facilitan la lectura cuando las categorías tienen etiquetas largas y se quiere identificar con rapidez los problemas más frecuentes.
+      </p>
     </section>
 
     <section class="section" id="satisfaccion">
@@ -259,6 +243,9 @@
         <p class="eyebrow">08</p>
         <h2>Nivel de satisfacción</h2>
         <p class="section-description">Lectura de la percepción general sobre las herramientas digitales utilizadas en la jornada laboral.</p>
+          <p class="section-description">
+            Se analiza la percepción de los usuarios sobre las herramientas digitales para evaluar el grado de satisfacción y su distribución dentro de la muestra.
+          </p>
       </div>
       <div class="content-grid single-chart">
         <article class="chart-card">
@@ -274,6 +261,9 @@
         </article>
       </div>
       <p class="insight-box" id="satisfaccionInsight"></p>
+      <p class="insight-box chart-explanation">
+        El gráfico de anillo muestra la proporción de respuestas satisfechas frente a las no satisfechas, lo que permite evaluar rápidamente la percepción global sobre las herramientas digitales. Esta presentación ayuda a distinguir la postura mayoritaria en la muestra sin perder de vista la estructura ordinal del dato.
+      </p>
     </section>
 
     <section class="section" id="medidas">
@@ -302,6 +292,55 @@
         </table>
       </div>
       <p class="insight-box" id="statsInsight"></p>
+
+      <div class="boxplot-card" id="boxplotCard" style="margin-top:28px">
+        <h3>Medidas de posición y dispersión</h3>
+        <p class="boxplot-subtitle">Distribución de la satisfacción con herramientas digitales</p>
+        <div class="boxplot" id="boxplotContainer">
+          <div class="boxplot-canvas-wrap">
+            <div class="boxplot-line"></div>
+            <div class="boxplot-box" id="boxplotBox"></div>
+            <div class="boxplot-median" id="boxplotMedian"></div>
+            <div class="boxplot-whisker start" id="whiskerStart"></div>
+            <div class="boxplot-whisker end" id="whiskerEnd"></div>
+          </div>
+          <div class="boxplot-labels">
+            <span id="boxplotMin">-</span>
+            <span id="boxplotQ1">-</span>
+            <span id="boxplotMedianLabel">-</span>
+            <span id="boxplotQ3">-</span>
+            <span id="boxplotMax">-</span>
+          </div>
+        </div>
+        <p class="insight-box chart-explanation" style="margin-top:16px">
+          El diagrama de caja resume la distribución de la variable: la línea central representa la mediana,
+          la caja concentra el 50% central de los datos y los bigotes muestran el rango observado.
+          Esto permite analizar dispersión y posibles valores extremos.
+        </p>
+      </div>
+
+      <div class="boxplot-card" style="margin-top:16px">
+        <h3>Medidas de tendencia central</h3>
+        <p class="boxplot-subtitle" style="margin-bottom:16px">Satisfacción con herramientas digitales</p>
+        <div class="tendency-grid" id="tendencyContainer">
+          <div class="stat-pill">
+            <span class="stat-value" id="tendencyMean">-</span>
+            <span class="stat-label">Media</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="tendencyMedian">-</span>
+            <span class="stat-label">Mediana</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value" id="tendencyMode">-</span>
+            <span class="stat-label">Moda</span>
+          </div>
+        </div>
+        <p class="insight-box chart-explanation" style="margin-top:12px">
+          La media resume el promedio general, la mediana indica el valor central y la moda muestra el valor más frecuente.
+          Compararlas permite interpretar si la distribución es equilibrada o si presenta asimetría.
+        </p>
+      </div>
     </section>
 
     <section class="section bibliography-section" id="bibliografia">
@@ -311,12 +350,8 @@
         <p class="section-description">Referencia de datos y enfoque metodológico utilizado para el informe.</p>
       </div>
       <p class="source-text">
-        Los datos utilizados fueron relevados en el área tecnológica del Hospital de Clínicas con fines académicos
-        para el presente análisis estadístico descriptivo.
-      </p>
-      <p class="source-text">
-        Se aplicaron herramientas de estadística descriptiva para el análisis de frecuencias, medidas de tendencia central
-        y medidas de dispersión.
+        Los datos fueron relevados en el área tecnológica del Hospital de Clínicas con fines académicos, y el análisis se realizó
+        con herramientas de estadística descriptiva para frecuencias, medidas de tendencia central y dispersión.
       </p>
     </section>
 

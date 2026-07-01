@@ -323,6 +323,196 @@ h3 {
   font-size: 1.45rem;
 }
 
+.chart-wrapper {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.chart-explanation {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.55;
+  border-left-color: var(--mustard);
+  background: transparent;
+  padding: 2px 0 2px 16px;
+}
+
+.stats-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.stat-pill {
+  flex: 1 1 120px;
+  min-width: 100px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border-top: 2px solid rgba(199, 8, 8, 0.28);
+}
+
+.stat-pill .stat-value {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+  line-height: 1.2;
+}
+
+.stat-pill .stat-label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.boxplot-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+  min-width: 0;
+}
+
+.boxplot-card h3 {
+  margin: 0 0 8px;
+}
+
+.boxplot-card .boxplot-subtitle {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0 0 24px;
+}
+
+.boxplot {
+  position: relative;
+  width: 100%;
+  padding: 28px 0 40px;
+}
+
+.boxplot-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 80px;
+}
+
+.boxplot-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
+  transform: translateY(-50%);
+}
+
+.boxplot-box {
+  position: absolute;
+  top: 18px;
+  height: 44px;
+  background: rgba(199, 8, 8, 0.12);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  transform: translateY(0);
+}
+
+.boxplot-median {
+  position: absolute;
+  top: 10px;
+  width: 2px;
+  height: 60px;
+  background: var(--accent-dark);
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.boxplot-median::after {
+  display: none;
+}
+
+.boxplot-whisker {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 32px;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+}
+
+.boxplot-whisker.start {
+  left: 0;
+}
+
+.boxplot-whisker.end {
+  left: 100%;
+}
+
+.boxplot-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  position: relative;
+  width: 100%;
+}
+
+.boxplot-labels span {
+  text-align: center;
+  flex: 1;
+}
+
+.boxplot-labels span:first-child {
+  text-align: left;
+}
+
+.boxplot-labels span:last-child {
+  text-align: right;
+}
+
+.single-centered {
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.tendency-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .stat-pill {
+    flex: 1 1 90px;
+    min-width: 80px;
+    padding: 14px 12px;
+  }
+
+  .stat-pill .stat-value {
+    font-size: 1.3rem;
+  }
+
+  .boxplot-card {
+    padding: 18px;
+  }
+
+  .tendency-grid {
+    gap: 12px;
+  }
+}
+
 .card,
 .kpi-card {
   border-top: 2px solid rgba(199, 8, 8, 0.28);
